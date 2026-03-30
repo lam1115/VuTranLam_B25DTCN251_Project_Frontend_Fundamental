@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Danh mục</title>
+    <link rel="stylesheet" href="../css/category-manager.css" />
+    <script
+      src="https://kit.fontawesome.com/67d91b7066.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h2>
+          <i class="fa-solid fa-fire" style="color: rgb(231, 15, 15)"></i>
+          Ecommerce
+        </h2>
+        <ul>
+          <li><i class="fa-regular fa-house"></i> Thống kê</li>
+          <li class="active">Danh mục</li>
+          <li><i class="fa-regular fa-folder"></i> Sản phẩm</li>
+        </ul>
+      </aside>
+
+      <!-- Main -->
+      <main class="main">
+        <div class="topbar">
+          <div class="topbar-right">
+            <span class="bell">🔔</span>
+            <div class="avatar">
+              <img src="../assets/Images/Iphone14pro.png" alt="user" />
+            </div>
+          </div>
+        </div>
+        <div class="header">
+          <h1>Danh mục</h1>
+          <button class="btn-primary">Thêm mới danh mục</button>
+        </div>
+
+        <div class="filters">
+          <select>
+            <option>Tất cả</option>
+            <option>Đang hoạt động</option>
+            <option>Ngừng hoạt động</option>
+          </select>
+
+          <div class="search-box">
+            <input type="text" placeholder="Tìm kiếm danh mục theo tên" />
+            <img src="../assets/icons/Header/Search.png" alt="" />
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Mã</th>
+              <th>Tên danh mục</th>
+              <th>Trạng thái</th>
+              <th>Chức năng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>DM001</td>
+              <td>Quần áo</td>
+              <td><span class="status active">Đang hoạt động</span></td>
+              <td>
+                <button class="icon edit">✏</button>
+                <button class="icon delete">🗑</button>
+              </td>
+            </tr>
+            <tr>
+              <td>DM002</td>
+              <td>Kính mát</td>
+              <td><span class="status inactive">Ngừng hoạt động</span></td>
+              <td>
+                <button class="icon edit">✏</button>
+                <button class="icon delete">🗑</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </main>
+    </div>
+  </body>
+</html>
