@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Danh mục</title>
+    <link rel="stylesheet" href="../css/category-manager.css" />
+    <script
+      src="https://kit.fontawesome.com/67d91b7066.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h2>
+          <i class="fa-solid fa-fire" style="color: rgb(231, 15, 15)"></i>
+          Ecommerce
+        </h2>
+        <ul>
+          <li><i class="fa-regular fa-house"></i> Thống kê</li>
+          <li class="active">
+            <i class="fa-solid fa-layer-group"></i> Danh mục
+          </li>
+          <li><i class="fa-regular fa-folder"></i> Sản phẩm</li>
+        </ul>
+      </aside>
+
+      <!-- Main -->
+      <main class="main">
+        <div class="topbar">
+          <div class="topbar-right">
+            <span class="bell"
+              ><img src="../assets/icons/bel.png" alt=""
+            /></span>
+            <div class="avatar">
+              <img src="../assets/Images/Iphone14pro.png" alt="user" />
+            </div>
+          </div>
+        </div>
+        <div class="header">
+          <h1>Danh mục</h1>
+          <button class="btn-primary">Thêm mới danh mục</button>
+        </div>
+
+        <div class="filters">
+          <select>
+            <option>Tất cả</option>
+            <option>Đang hoạt động</option>
+            <option>Ngừng hoạt động</option>
+          </select>
+
+          <div class="search-box">
+            <input type="text" placeholder="Tìm kiếm danh mục theo tên" />
+            <img src="../assets/icons/Header/Search.png" alt="" />
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Mã</th>
+              <th>Tên danh mục</th>
+              <th>Trạng thái</th>
+              <th>Chức năng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>DM001</td>
+              <td>Máy tính</td>
+              <td><span class="status active">Đang hoạt động</span></td>
+              <td>
+                <button class="icon edit">
+                  <img src="../assets/icons/delete.png" alt="" />
+                </button>
+                <button class="icon delete">
+                  <img src="../assets/icons/fix.png" alt="" />
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>DM002</td>
+              <td>Tai nghe</td>
+              <td><span class="status inactive">Ngừng hoạt động</span></td>
+              <td>
+                <button class="icon edit">
+                  <img src="../assets/icons/delete.png" alt="" />
+                </button>
+                <button class="icon delete">
+                  <img src="../assets/icons/fix.png" alt="" />
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </main>
+    </div>
+
+    <br /><br /><br /><br />
+
+    <div class="container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h2>
+          <i class="fa-solid fa-fire" style="color: rgb(231, 15, 15)"></i>
+          Ecommerce
+        </h2>
+        <ul>
+          <li><i class="fa-solid fa-house"></i> Thống kê</li>
+          <li><i class="fa-solid fa-layer-group"></i> Danh mục</li>
+          <li class="active"><i class="fa-regular fa-folder"></i> Sản phẩm</li>
+        </ul>
+      </aside>
+
+      <!-- Main -->
+      <main class="main">
+        <!-- Topbar -->
+        <div class="topbar">
+          <i class="fa-regular fa-bell"></i>
+          <img src="https://i.pravatar.cc/40" class="avatar" />
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+          <h1>Sản phẩm</h1>
+          <button class="btn">Thêm mới sản phẩm</button>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+          <select>
+            <option>Lọc theo danh mục</option>
+            <option value="dien-thoai">Điện thoại</option>
+            <option value="dong-ho">Đồng hồ</option>
+            <option value="camera">Cameras</option>
+            <option value="tai-nghe">Tai nghe</option>
+            <option value="may-tinh">Máy tính</option>
+            <option value="gaming">Gaming</option>
+          </select>
+
+          <select>
+            <option>Lọc theo trạng thái</option>
+            <option value="active">Đang hoạt động</option>
+            <option value="inactive">Ngừng hoạt động</option>
+          </select>
+
+          <div class="search">
+            <input type="text" placeholder="Tìm kiếm sản phẩm theo tên" />
+            <i class="fa fa-search"></i>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <table>
+          <thead>
+            <tr>
+              <th>Mã sản phẩm</th>
+              <th>Tên sản phẩm</th>
+              <th>Giá</th>
+              <th>Số lượng</th>
+              <th>Giảm giá</th>
+              <th>Trạng thái</th>
+              <th>Chức năng</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>SP001</td>
+              <td>Iphone 12 Pro</td>
+              <td>12.000.000 đ</td>
+              <td>10</td>
+              <td>0%</td>
+              <td><span class="status active">Đang hoạt động</span></td>
+              <td class="actions">
+                <i class="fa fa-trash delete"></i>
+                <i class="fa fa-pen edit"></i>
+              </td>
+            </tr>
+
+            <tr>
+              <td>SP002</td>
+              <td>Samsung Galaxy X20</td>
+              <td>21.000.000 đ</td>
+              <td>100</td>
+              <td>5%</td>
+              <td><span class="status inactive">Ngừng hoạt động</span></td>
+              <td class="actions">
+                <i class="fa fa-trash delete"></i>
+                <i class="fa fa-pen edit"></i>
+              </td>
+            </tr>
+
+            <tr>
+              <td>SP003</td>
+              <td>Phone 8 Plus</td>
+              <td>5.000.000 đ</td>
+              <td>10</td>
+              <td>0%</td>
+              <td><span class="status active">Đang hoạt động</span></td>
+              <td class="actions">
+                <i class="fa fa-trash delete"></i>
+                <i class="fa fa-pen edit"></i>
+              </td>
+            </tr>
+
+            <tr>
+              <td>SP004</td>
+              <td>Iphone 14 Pro max</td>
+              <td>25.000.000 đ</td>
+              <td>20</td>
+              <td>2%</td>
+              <td><span class="status inactive">Ngừng hoạt động</span></td>
+              <td class="actions">
+                <i class="fa fa-trash delete"></i>
+                <i class="fa fa-pen edit"></i>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </main>
+    </div>
+  </body>
+</html>
