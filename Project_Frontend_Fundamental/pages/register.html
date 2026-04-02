@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Register</title>
     <link rel="stylesheet" href="../css/register.css    " />
+    <script
+      src="https://kit.fontawesome.com/67d91b7066.js"
+      crossorigin="anonymous"
+    ></script>
   </head>
   <body>
     <header>
@@ -18,12 +22,14 @@
             <label for="">Họ và tên đệm</label>
             <br />
             <input type="text" name="" id="" />
+            <small class="error"></small>
           </div>
 
           <div>
             <label for="">Tên</label>
             <br />
             <input type="text" name="" id="" />
+            <small class="error"></small>
           </div>
         </div>
 
@@ -31,18 +37,21 @@
           <label for="">Email</label>
           <br />
           <input type="email" name="" id="" placeholder="you@company.com" />
+          <small class="error"></small>
         </div>
 
         <div>
           <label for="">Mật khẩu</label>
           <br />
           <input type="password" name="" id="" />
+          <small class="error"></small>
         </div>
 
         <div>
           <label for="">Xác nhận mật khẩu</label>
           <br />
           <input type="password" name="" id="" />
+          <small class="error"></small>
         </div>
 
         <div>
@@ -58,6 +67,19 @@
           <p>Bạn đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
         </div>
       </form>
+
+      <!-- Overlay đăng kí -->
+      <div id="successOverlay" class="overlay" style="display: none">
+        <div class="modal">
+          <i
+            class="fa-regular fa-circle-check"
+            style="color: rgb(99, 230, 190)"
+          ></i>
+          <p>Đăng ký thành công!</p>
+          <button id="okBtn">Đồng ý</button>
+        </div>
+      </div>
     </main>
+    <script src="../js/register.js"></script>
   </body>
 </html>

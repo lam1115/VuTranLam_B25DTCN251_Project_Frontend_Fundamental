@@ -18,11 +18,17 @@
           Ecommerce
         </h2>
         <ul>
-          <li><i class="fa-regular fa-house"></i> Thống kê</li>
+          <li>
+            <i class="fa-solid fa-house"></i>
+            <a href="./dashboard.html">Thống kê</a>
+          </li>
           <li class="active">
             <i class="fa-solid fa-layer-group"></i> Danh mục
           </li>
-          <li><i class="fa-regular fa-folder"></i> Sản phẩm</li>
+          <li>
+            <i class="fa-regular fa-folder"></i>
+            <a href="./product-manager.html">Sản phẩm</a>
+          </li>
         </ul>
       </aside>
 
@@ -40,19 +46,25 @@
         </div>
         <div class="header">
           <h1>Danh mục</h1>
-          <button class="btn-primary">Thêm mới danh mục</button>
+          <button class="btn btn-primary" id="openModal">
+            Thêm mới danh mục
+          </button>
         </div>
 
         <div class="filters">
-          <select>
+          <select class="select-filter" id="filterStatus">
             <option>Tất cả</option>
             <option>Đang hoạt động</option>
             <option>Ngừng hoạt động</option>
           </select>
 
           <div class="search-box">
-            <input type="text" placeholder="Tìm kiếm danh mục theo tên" />
-            <img src="../assets/icons/Header/Search.png" alt="" />
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Tìm kiếm danh mục theo tên"
+            />
+            <i class="fa-solid fa-magnifying-glass"></i>
           </div>
         </div>
 
@@ -65,17 +77,23 @@
               <th>Chức năng</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="categoryTable">
             <tr>
               <td>DM001</td>
               <td>Máy tính</td>
               <td><span class="status active">Đang hoạt động</span></td>
               <td>
-                <button class="icon edit">
-                  <img src="../assets/icons/delete.png" alt="" />
-                </button>
                 <button class="icon delete">
-                  <img src="../assets/icons/fix.png" alt="" />
+                  <i
+                    class="fa-regular fa-trash-can"
+                    style="color: rgb(214, 25, 25)"
+                  ></i>
+                </button>
+                <button class="icon edit">
+                  <i
+                    class="fa-solid fa-pen"
+                    style="color: rgb(214, 25, 25)"
+                  ></i>
                 </button>
               </td>
             </tr>
@@ -84,11 +102,17 @@
               <td>Tai nghe</td>
               <td><span class="status inactive">Ngừng hoạt động</span></td>
               <td>
-                <button class="icon edit">
-                  <img src="../assets/icons/delete.png" alt="" />
-                </button>
                 <button class="icon delete">
-                  <img src="../assets/icons/fix.png" alt="" />
+                  <i
+                    class="fa-regular fa-trash-can"
+                    style="color: rgb(214, 25, 25)"
+                  ></i>
+                </button>
+                <button class="icon edit">
+                  <i
+                    class="fa-solid fa-pen"
+                    style="color: rgb(214, 25, 25)"
+                  ></i>
                 </button>
               </td>
             </tr>
@@ -97,129 +121,64 @@
       </main>
     </div>
 
-    <br /><br /><br /><br />
+    <!-- ===== Modal Thêm danh mục ===== -->
+    <div class="overlay" id="overlay">
+      <div class="modal" id="categoryModal">
+        <span class="close">×</span>
 
-    <div class="container">
-      <!-- Sidebar -->
-      <aside class="sidebar">
-        <h2>
-          <i class="fa-solid fa-fire" style="color: rgb(231, 15, 15)"></i>
-          Ecommerce
-        </h2>
-        <ul>
-          <li><i class="fa-solid fa-house"></i> Thống kê</li>
-          <li><i class="fa-solid fa-layer-group"></i> Danh mục</li>
-          <li class="active"><i class="fa-regular fa-folder"></i> Sản phẩm</li>
-        </ul>
-      </aside>
+        <div class="modal-title" id="modal-title">Thêm mới danh mục</div>
 
-      <!-- Main -->
-      <main class="main">
-        <!-- Topbar -->
-        <div class="topbar">
-          <i class="fa-regular fa-bell"></i>
-          <img src="https://i.pravatar.cc/40" class="avatar" />
-        </div>
-
-        <!-- Header -->
-        <div class="header">
-          <h1>Sản phẩm</h1>
-          <button class="btn">Thêm mới sản phẩm</button>
-        </div>
-
-        <!-- Filters -->
-        <div class="filters">
-          <select>
-            <option>Lọc theo danh mục</option>
-            <option value="dien-thoai">Điện thoại</option>
-            <option value="dong-ho">Đồng hồ</option>
-            <option value="camera">Cameras</option>
-            <option value="tai-nghe">Tai nghe</option>
-            <option value="may-tinh">Máy tính</option>
-            <option value="gaming">Gaming</option>
-          </select>
-
-          <select>
-            <option>Lọc theo trạng thái</option>
-            <option value="active">Đang hoạt động</option>
-            <option value="inactive">Ngừng hoạt động</option>
-          </select>
-
-          <div class="search">
-            <input type="text" placeholder="Tìm kiếm sản phẩm theo tên" />
-            <i class="fa fa-search"></i>
+        <form id="categoryForm">
+          <div class="form-group">
+            <label class="required"><b>Mã danh mục</b></label>
+            <input type="text" id="categoryCode" />
           </div>
+
+          <div class="form-group">
+            <label class="required"><b>Tên danh mục</b></label>
+            <input type="text" id="categoryName" />
+          </div>
+
+          <div class="form-group">
+            <label><b>Trạng thái</b></label>
+            <div class="radio-group">
+              <label
+                ><input type="radio" name="status" checked /> Đang hoạt
+                động</label
+              >
+              <label
+                ><input type="radio" name="status" /> Ngừng hoạt động</label
+              >
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="reset" class="btn btn-cancel">Hủy</button>
+            <button type="submit" class="btn btn-primary">Thêm</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===== Confirm Delete Modal ===== -->
+    <div class="overlay" id="confirmOverlay" style="display: none">
+      <div class="modal confirm-modal">
+        <div class="confirm-icon">
+          <i class="fa-solid fa-exclamation"></i>
         </div>
 
-        <!-- Table -->
-        <table>
-          <thead>
-            <tr>
-              <th>Mã sản phẩm</th>
-              <th>Tên sản phẩm</th>
-              <th>Giá</th>
-              <th>Số lượng</th>
-              <th>Giảm giá</th>
-              <th>Trạng thái</th>
-              <th>Chức năng</th>
-            </tr>
-          </thead>
+        <h3>Xác nhận</h3>
+        <p>Bạn có chắc chắn muốn xóa danh mục này không?</p>
 
-          <tbody>
-            <tr>
-              <td>SP001</td>
-              <td>Iphone 12 Pro</td>
-              <td>12.000.000 đ</td>
-              <td>10</td>
-              <td>0%</td>
-              <td><span class="status active">Đang hoạt động</span></td>
-              <td class="actions">
-                <i class="fa fa-trash delete"></i>
-                <i class="fa fa-pen edit"></i>
-              </td>
-            </tr>
-
-            <tr>
-              <td>SP002</td>
-              <td>Samsung Galaxy X20</td>
-              <td>21.000.000 đ</td>
-              <td>100</td>
-              <td>5%</td>
-              <td><span class="status inactive">Ngừng hoạt động</span></td>
-              <td class="actions">
-                <i class="fa fa-trash delete"></i>
-                <i class="fa fa-pen edit"></i>
-              </td>
-            </tr>
-
-            <tr>
-              <td>SP003</td>
-              <td>Phone 8 Plus</td>
-              <td>5.000.000 đ</td>
-              <td>10</td>
-              <td>0%</td>
-              <td><span class="status active">Đang hoạt động</span></td>
-              <td class="actions">
-                <i class="fa fa-trash delete"></i>
-                <i class="fa fa-pen edit"></i>
-              </td>
-            </tr>
-
-            <tr>
-              <td>SP004</td>
-              <td>Iphone 14 Pro max</td>
-              <td>25.000.000 đ</td>
-              <td>20</td>
-              <td>2%</td>
-              <td><span class="status inactive">Ngừng hoạt động</span></td>
-              <td class="actions">
-                <i class="fa fa-trash delete"></i>
-                <i class="fa fa-pen edit"></i>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </main>
+        <div class="modal-footer">
+          <button class="btn btn-cancel" id="cancelDelete">Hủy</button>
+          <button class="btn btn-danger" id="confirmDelete">Xóa</button>
+        </div>
+      </div>
     </div>
+
+    <!-- ===== Toast ===== -->
+    <div id="toast"></div>
+    <script src="../js/category-manager.js"></script>
   </body>
 </html>

@@ -17,7 +17,7 @@ body {
 
 /* HEADER */
 header {
-   margin-top: 10vh; /* cách top theo tỉ lệ */
+   margin-top: 10vh;
    width: clamp(400px, 36%, 540px);
 
 }
@@ -167,9 +167,8 @@ form span a {
         margin-top: 20px;
     }
 
-    /* 🎯 FORM MOBILE GIỐNG ẢNH */
     form {
-        width: clamp(280px, 90%, 320px); /* 🔥 key */
+        width: clamp(280px, 90%, 320px);
         padding: 16px;
         border-radius: 10px;
     }
@@ -212,3 +211,15 @@ form span a {
         display: block;
     }
 }
+
+.error {
+  color: red;
+  font-size: 13px;
+  margin-top: 4px;
+  display: block;
+}
+
+input.error-input {
+  border: 1px solid red;
+}
+

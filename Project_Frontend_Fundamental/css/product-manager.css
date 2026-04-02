@@ -9,25 +9,215 @@ body {
     background: #f0f2f5;
 }
 
+.container {
+  display: flex;
+  height: 100vh;
+  background: #f5f6fa;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  background: #f0f2f5;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+  font-size: 20px;
+}
+
+.sidebar i {
+  margin-right: 8px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sidebar li.active {
+  background: #dbe4ff;
+  color: #2f54eb;
+}
+
+.sidebar li a {
+  color: #000;
+  text-decoration: none;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  background: #fff;
+  padding: 20px;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+}
+
+.avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+
+.btn {
+  background: #2f54eb;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  justify-content: flex-end; /* đẩy sang phải */
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.filters select,
+.search-box input {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+}
+
+.filters select {
+  width: 200px;
+}
+
+
+.search-box {
+  position: relative;
+  width: 260px;
+}
+
+.search-box input {
+  width: 100%;
+  padding-right: 36px;
+}
+
+.search-box i {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  font-size: 14px;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  padding: 12px;
+  background: #fafafa;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+/* Status */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status.active {
+  background: #e6f7ee;
+  color: #22a06b;
+}
+
+.status.active::before {
+  background: #22a06b;
+}
+
+.status.inactive {
+  background: #fdecea;
+  color: red;
+}
+
+.status.inactive::before {
+  background: #d93025;
+}
+
+/* Actions */
+.actions i {
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.delete {
+  color: red;
+}
+
+.edit {
+  color: orange;
+}
+
 /* Overlay */
 .overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.3);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
 }
 
 /* Modal */
 .modal {
-    width: 650px;
-    background: #fff;
-    border-radius: 8px;
-    padding: 20px 24px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-    position: relative;
+  width: 720px;  
+  max-width: 90%;        
+  background: #fff;
+  border-radius: 10px;
+  padding: 28px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+  position: relative;
 }
 
 /* Close button */
@@ -95,6 +285,7 @@ textarea:focus {
     border-color: #1677ff;
 }
 
+
 textarea {
     min-height: 100px;
     resize: none;
@@ -102,11 +293,28 @@ textarea {
 
 /* Radio group */
 .radio-group {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-top: 6px;
-    font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 15px;
+}
+
+/* label chứa radio */
+.radio-group label {
+  display: flex;
+  align-items: center;   /* căn giữa chuẩn */
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* radio */
+.radio-group input[type="radio"] {
+  margin: 0;             /* QUAN TRỌNG: bỏ lệch */
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #1677ff;
 }
 
 /* Footer */
@@ -138,4 +346,66 @@ textarea {
 
 .btn-primary:hover {
     background: #4096ff;
+}
+
+/* Confirm modal */
+.confirm-modal {
+  width: 400px;
+}
+
+.confirm-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fdecea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d93025;
+  margin-bottom: 10px;
+}
+
+.btn-danger {
+  background: #d93025;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #b71c1c;
+}
+
+/* Toast */
+#toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+}
+
+.toast {
+  background: #2f3e5c;
+  color: white;
+  padding: 14px 16px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: slideIn 0.3s ease;
+}
+
+.toast i {
+  color: #52c41a;
+  margin-right: 6px;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }

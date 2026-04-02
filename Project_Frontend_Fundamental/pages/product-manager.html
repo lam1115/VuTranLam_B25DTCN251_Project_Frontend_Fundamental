@@ -5,45 +5,87 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Producs manager</title>
     <link rel="stylesheet" href="../css/product-manager.css" />
+    <script
+      src="https://kit.fontawesome.com/67d91b7066.js"
+      crossorigin="anonymous"
+    ></script>
   </head>
   <body>
-    <!-- ===== Modal Thêm danh mục ===== -->
-    <div class="overlay">
-      <div class="modal" id="categoryModal">
-        <span class="close">×</span>
+    <div class="container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h2>
+          <i class="fa-solid fa-fire" style="color: rgb(231, 15, 15)"></i>
+          Ecommerce
+        </h2>
+        <ul>
+          <li>
+            <i class="fa-solid fa-house"></i>
+            <a href="./dashboard.html">Thống kê</a>
+          </li>
+          <li>
+            <i class="fa-solid fa-layer-group"></i>
+            <a href="./category-manager.html">Danh mục</a>
+          </li>
+          <li class="active"><i class="fa-regular fa-folder"></i> Sản phẩm</li>
+        </ul>
+      </aside>
 
-        <div class="modal-title">Thêm mới danh mục</div>
+      <!-- Main -->
+      <main class="main">
+        <!-- Topbar -->
+        <div class="topbar">
+          <img src="../assets/icons/bel.png" alt="" />
+          <img src="../assets/Images/Iphone 14 pro 1.png" class="avatar" />
+        </div>
 
-        <form>
-          <div class="form-group">
-            <label class="required">Mã danh mục</label>
-            <input type="text" />
+        <!-- Header -->
+        <div class="header">
+          <h1>Sản phẩm</h1>
+          <button class="btn">Thêm mới sản phẩm</button>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+          <select id="filterCategory">
+            <option>Lọc theo danh mục</option>
+            <option value="dien-thoai">Điện thoại</option>
+            <option value="dong-ho">Đồng hồ</option>
+            <option value="camera">Cameras</option>
+            <option value="tai-nghe">Tai nghe</option>
+            <option value="may-tinh">Máy tính</option>
+            <option value="gaming">Gaming</option>
+          </select>
+
+          <select id="filterStatus">
+            <option>Lọc theo trạng thái</option>
+            <option value="active">Đang hoạt động</option>
+            <option value="inactive">Ngừng hoạt động</option>
+          </select>
+
+          <div class="search-box">
+            <input type="text" placeholder="Tìm kiếm sản phẩm theo tên" />
+            <i class="fa-solid fa-magnifying-glass"></i>
           </div>
+        </div>
 
-          <div class="form-group">
-            <label class="required">Tên danh mục</label>
-            <input type="text" />
-          </div>
+        <!-- Table -->
+        <table>
+          <thead>
+            <tr>
+              <th>Mã sản phẩm</th>
+              <th>Tên sản phẩm</th>
+              <th>Giá</th>
+              <th>Số lượng</th>
+              <th>Giảm giá</th>
+              <th>Trạng thái</th>
+              <th>Chức năng</th>
+            </tr>
+          </thead>
 
-          <div class="form-group">
-            <label>Trạng thái</label>
-            <div class="radio-group">
-              <label
-                ><input type="radio" name="status" checked /> Đang hoạt
-                động</label
-              >
-              <label
-                ><input type="radio" name="status" /> Ngừng hoạt động</label
-              >
-            </div>
-          </div>
-
-          <div class="modal-footer">
-            <button type="reset" class="btn btn-cancel">Hủy</button>
-            <button type="submit" class="btn btn-primary">Thêm</button>
-          </div>
-        </form>
-      </div>
+          <tbody></tbody>
+        </table>
+      </main>
     </div>
 
     <!-- ===== Modal Thêm sản phẩm ===== -->
@@ -51,75 +93,86 @@
       <div class="modal" id="productModal">
         <span class="close">×</span>
 
-        <div class="modal-title">Thêm mới sản phẩm</div>
+        <div class="modal-title" id="modal-title">Thêm mới sản phẩm</div>
 
-        <form>
+        <form id="productForm">
+          <!-- ROW 1 -->
           <div class="row">
             <div class="col form-group">
-              <label class="required">Mã sản phẩm</label>
-              <input type="text" />
+              <label><b>Mã sản phẩm *</b></label>
+              <input type="text" id="maSP" placeholder="VD: SP001" />
+              <small class="error"></small>
             </div>
 
             <div class="col form-group">
-              <label class="required">Tên sản phẩm</label>
-              <input type="text" />
+              <label><b>Tên sản phẩm *</b></label>
+              <input type="text" id="tenSP" placeholder="Nhập tên sản phẩm" />
+              <small class="error"></small>
             </div>
           </div>
 
+          <!-- ROW 2 -->
           <div class="row">
             <div class="col form-group">
-              <label class="required">Danh mục</label>
-              <select>
-                <option>Điện thoại</option>
-                <option>Đồng hồ</option>
-                <option>Camera</option>
-                <option>Tai nghe</option>
-                <option>Máy tính</option>
-                <option>Gaming</option>
+              <label><b>Danh mục *</b></label>
+              <select id="danhMuc">
+                <option value="">-- Chọn danh mục --</option>
+                <option value="dien-thoai">Điện thoại</option>
+                <option value="dong-ho">Đồng hồ</option>
+                <option value="camera">Camera</option>
+                <option value="tai-nghe">Tai nghe</option>
+                <option value="may-tinh">Máy tính</option>
+                <option value="gaming">Gaming</option>
               </select>
+              <small class="error"></small>
             </div>
 
             <div class="col form-group">
-              <label>Trạng thái</label>
+              <label><b>Trạng thái</b></label>
               <div class="radio-group">
-                <label
-                  ><input type="radio" name="status2" checked /> Đang hoạt
-                  động</label
-                >
-                <label
-                  ><input type="radio" name="status2" /> Ngừng hoạt động</label
-                >
+                <label>
+                  <input type="radio" name="status2" value="active" checked />
+                  Đang hoạt động
+                </label>
+                <label>
+                  <input type="radio" name="status2" value="inactive" />
+                  Ngừng hoạt động
+                </label>
               </div>
             </div>
           </div>
 
+          <!-- ROW 3 -->
           <div class="row">
             <div class="col form-group">
-              <label>Số lượng</label>
-              <input type="number" min="1" value="" />
+              <label><b>Số lượng</b></label>
+              <input type="number" id="soLuong" min="1" placeholder="1" />
             </div>
 
             <div class="col form-group">
-              <label>Giá</label>
-              <input type="number" value="" />
+              <label><b>Giá *</b></label>
+              <input type="number" id="gia" placeholder="100000" />
+              <small class="error"></small>
             </div>
 
             <div class="col form-group">
-              <label>Giảm giá</label>
-              <input type="number" value="" />
+              <label><b>Giảm giá</b></label>
+              <input type="number" id="giamGia" placeholder="10" />
             </div>
           </div>
 
+          <!-- ROW 4 -->
           <div class="form-group">
-            <label class="required">Hình ảnh</label>
-            <input type="text" value="" />
+            <label><b>Hình ảnh</b></label>
+            <input type="text" id="hinhAnh" />
           </div>
 
           <div class="form-group">
-            <label>Chi tiết sản phẩm</label>
-            <textarea></textarea>
+            <label><b>Chi tiết sản phẩm</b></label>
+            <textarea id="moTa"></textarea>
           </div>
 
+          <!-- FOOTER -->
           <div class="modal-footer">
             <button type="reset" class="btn btn-cancel">Hủy</button>
             <button type="submit" class="btn btn-primary">Thêm</button>
@@ -127,5 +180,26 @@
         </form>
       </div>
     </div>
+
+    <!-- ===== Confirm Delete Modal ===== -->
+    <div class="overlay" id="confirmOverlay" style="display: none">
+      <div class="modal confirm-modal">
+        <div class="confirm-icon">
+          <i class="fa-solid fa-exclamation"></i>
+        </div>
+
+        <h3>Xác nhận</h3>
+        <p>Bạn có chắc chắn muốn xóa sản phẩm này không?</p>
+
+        <div class="modal-footer">
+          <button class="btn btn-cancel" id="cancelDelete">Hủy</button>
+          <button class="btn btn-danger" id="confirmDelete">Xóa</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Toast ===== -->
+    <div id="toast"></div>
+    <script src="../js/product-manager.js"></script>
   </body>
 </html>
