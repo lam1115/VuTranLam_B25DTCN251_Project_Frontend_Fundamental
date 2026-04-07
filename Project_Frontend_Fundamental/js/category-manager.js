@@ -11,7 +11,8 @@ const table = document.getElementById("categoryTable");
 
 const searchInput = document.getElementById("searchInput");
 const filterStatus = document.getElementById("filterStatus");
-const modalTitle = document.getElementById("modal-title");   
+const modalTitle = document.getElementById("modal-title");  
+const submitBtn = form.querySelector('button[type="submit"]');
 
 // ===== DATA =====
 let categories = JSON.parse(localStorage.getItem("categories")) || [];
@@ -26,7 +27,7 @@ if (!localStorage.getItem("categories")) {
     { code: "DM005", name: "Thời trang nữ", status: "inactive" },
     { code: "DM006", name: "Hoa quả", status: "inactive" },
     { code: "DM007", name: "Rau", status: "active" },
-    { code: "DM008", name: "Điện thoại", status: "inactive" }
+    { code: "DM008", name: "Điện thoại", status: "inactive" },
   ];
 
   localStorage.setItem("categories", JSON.stringify(sampleData));
@@ -37,7 +38,7 @@ if (!localStorage.getItem("categories")) {
 
 // ===== PAGINATION =====
 let currentPage = 1;
-const perPage = 8;
+const perPage = 10;
 
 // ===== SAVE =====
 function saveData() {
@@ -69,13 +70,17 @@ function getFilteredData() {
 function renderTable() {
   const data = getFilteredData();
 
-  // pagination
+  const totalPages = Math.ceil(data.length / perPage);
+
+  // fix vượt trang
+  if (currentPage > totalPages) currentPage = totalPages || 1;
+
   const start = (currentPage - 1) * perPage;
   const paginated = data.slice(start, start + perPage);
 
   table.innerHTML = "";
 
-  paginated.forEach((cat, index) => {
+  paginated.forEach((cat) => {
     const realIndex = categories.findIndex(c => c.code === cat.code);
 
     const row = `
@@ -88,11 +93,12 @@ function renderTable() {
           </span>
         </td>
         <td>
-            <button class="icon delete" onclick="deleteCategory(${realIndex})"><i
-                  class="fa-regular fa-trash-can"
-                  style="color: rgb(214, 25, 25)"
-                ></i></button>
-            <button class="icon edit" onclick="editCategory(${realIndex})"><i class="fa-solid fa-pen" style="color: rgb(214, 25, 25)"></i></button>
+          <button class="icon delete" onclick="deleteCategory(${realIndex})">
+            <i class="fa-regular fa-trash-can" style="color:red"></i>
+          </button>
+          <button class="icon edit" onclick="editCategory(${realIndex})">
+            <i class="fa-solid fa-pen" style="color:red"></i>
+          </button>
         </td>
       </tr>
     `;
@@ -103,31 +109,97 @@ function renderTable() {
 }
 
 // ===== PAGINATION UI =====
-function renderPagination(total) {
-  let totalPages = Math.ceil(total / perPage);
-  let html = "";
+// function renderPagination(total) {
+//   const totalPages = Math.ceil(total / perPage);
+//   let html = "";
 
-  for (let i = 1; i <= totalPages; i++) {
-    html += `<button onclick="goToPage(${i})" class="${i === currentPage ? "active-page" : ""}">${i}</button>`;
-  }
+//   if (totalPages <= 1) {
+//     document.getElementById("pagination").innerHTML = "";
+//     return;
+//   }
 
-  const paginationEl = document.getElementById("pagination");
+//   // ===== PREV =====
+//   html += `
+//     <button 
+//       onclick="goToPage(${currentPage - 1})" 
+//       ${currentPage === 1 ? "disabled" : ""}>
+//       <i class="fa-solid fa-arrow-left"></i>
+//     </button>
+//   `;
 
-  if (paginationEl) {
-    paginationEl.innerHTML = html;
-  }
-}
+//   // ===== PAGE NUMBERS =====
+//   let pages = [];
 
-function goToPage(page) {
-  currentPage = page;
-  renderTable();
-}
+//   if (totalPages <= 5) {
+//     // ít trang -> hiển thị hết
+//     for (let i = 1; i <= totalPages; i++) {
+//       pages.push(i);
+//     }
+//   } else {
+//     // nhiều trang -> dùng ...
+//     pages.push(1);
+
+//     if (currentPage > 3) {
+//       pages.push("...");
+//     }
+
+//     let start = Math.max(2, currentPage - 1);
+//     let end = Math.min(totalPages - 1, currentPage + 1);
+
+//     for (let i = start; i <= end; i++) {
+//       pages.push(i);
+//     }
+
+//     if (currentPage < totalPages - 2) {
+//       pages.push("...");
+//     }
+
+//     pages.push(totalPages);
+//   }
+
+//   // render pages
+//   pages.forEach(p => {
+//     if (p === "...") {
+//       html += `<span class="dots">...</span>`;
+//     } else {
+//       html += `
+//         <button 
+//           onclick="goToPage(${p})"
+//           class="${p === currentPage ? "active-page" : ""}">
+//           ${p}
+//         </button>
+//       `;
+//     }
+//   });
+
+//   // ===== NEXT =====
+//   html += `
+//     <button 
+//       onclick="goToPage(${currentPage + 1})"
+//       ${currentPage === totalPages ? "disabled" : ""}>
+//       <i class="fa-solid fa-arrow-right"></i>
+//     </button>
+//   `;
+
+//   document.getElementById("pagination").innerHTML = html;
+// }
+
+// function goToPage(page) {
+//   const data = getFilteredData();
+//   const totalPages = Math.ceil(data.length / perPage);
+
+//   if (page < 1 || page > totalPages) return;
+
+//   currentPage = page;
+//   renderTable();
+// }
 
 // ===== OPEN / CLOSE =====
 openBtn.onclick = () => {
   overlay.style.display = "flex";
   editIndex = null;
   modalTitle.innerText = "Thêm mới danh mục"
+  submitBtn.innerText = "Thêm";
 };
 
 function closeModal() {
@@ -137,6 +209,7 @@ function closeModal() {
   editIndex = null;
 
   modalTitle.innerText = "Thêm mới danh mục "
+  submitBtn.innerText = "Thêm";
 }
 
 closeBtn.onclick = closeModal;
@@ -220,60 +293,61 @@ window.editCategory = function (index) {
   editIndex = index;
 
   modalTitle.innerText = "Cập nhật danh mục"
+  submitBtn.innerText = "Cập nhật";
 };
 
 // ===== DELETE =====
-  let deleteIndex = null;
+let deleteIndex = null;
 
-    const confirmOverlay = document.getElementById("confirmOverlay");
-    const confirmDeleteBtn = document.getElementById("confirmDelete");
-    const cancelDeleteBtn = document.getElementById("cancelDelete");
+const confirmOverlay = document.getElementById("confirmOverlay");
+const confirmDeleteBtn = document.getElementById("confirmDelete");
+const cancelDeleteBtn = document.getElementById("cancelDelete");
 
-    // mở modal confirm
-    window.deleteCategory = function (index) {
-    deleteIndex = index;
-    confirmOverlay.style.display = "flex";
-    };
+// mở modal confirm
+window.deleteCategory = function (index) {
+  deleteIndex = index;
+  confirmOverlay.style.display = "flex";
+};
 
-    // hủy
-    cancelDeleteBtn.onclick = () => {
-    confirmOverlay.style.display = "none";
-    };
+// hủy
+cancelDeleteBtn.onclick = () => {
+  confirmOverlay.style.display = "none";
+};
 
-    // xác nhận xóa
-    confirmDeleteBtn.onclick = () => {
-    if (deleteIndex !== null) {
-        categories.splice(deleteIndex, 1);
-        saveData();
-        renderTable();
+// xác nhận xóa
+confirmDeleteBtn.onclick = () => {
+  if (deleteIndex !== null) {
+    categories.splice(deleteIndex, 1);
+    saveData(); 
+    renderTable();
 
-        showToast("Xóa danh mục thành công!");
-    }
+    showToast("Xóa danh mục thành công!");
+  }
 
-    confirmOverlay.style.display = "none";
-    };
+  confirmOverlay.style.display = "none";
+};
 
-    function showToast(message) {
-    const toastContainer = document.getElementById("toast");
+function showToast(message) {
+  const toastContainer = document.getElementById("toast");
 
-    const toast = document.createElement("div");
-    toast.className = "toast success";
+  const toast = document.createElement("div");
+  toast.className = "toast success";
 
-    toast.innerHTML = `
-        <div>
-        <i class="fa-solid fa-circle-check"></i>
-        <strong>Thành công</strong>
-        <div style="font-size:13px;">${message}</div>
-        </div>
-        <span style="cursor:pointer;" onclick="this.parentElement.remove()">×</span>
-    `;
+  toast.innerHTML = `
+      <div>
+      <i class="fa-solid fa-circle-check"></i>
+      <strong>Thành công</strong>
+      <div style="font-size:13px;">${message}</div>
+      </div>
+      <span style="cursor:pointer;" onclick="this.parentElement.remove()">x</span>
+  `;
 
-    toastContainer.appendChild(toast);
+  toastContainer.appendChild(toast);
 
-    setTimeout(() => {
-        toast.remove();
-        }, 3000);
-    };
+  setTimeout(() => {
+      toast.remove();
+      }, 3000);
+};
 
 // ===== SEARCH =====
 searchInput.addEventListener("input", () => {
@@ -285,7 +359,7 @@ searchInput.addEventListener("input", () => {
 filterStatus.addEventListener("change", () => {
   currentPage = 1;
   renderTable();
-});
+}); 
 
 // ===== INIT =====
 renderTable();

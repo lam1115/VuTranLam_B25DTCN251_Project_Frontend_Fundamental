@@ -29,7 +29,7 @@ header > div:first-child{
   z-index: 100;
 }
 
-/* ================= NAV ================= */
+/* NAV */
 .nav-header {
   background: #f9f9f9;
   border-bottom: 1px solid #eee;
@@ -104,7 +104,7 @@ header > div:first-child{
   opacity: 1;
 }
 
-/* ================= CATEGORY ================= */
+/* CATEGORY */
 .category-bar {
   background: #2b2b2b;
 }
@@ -134,7 +134,7 @@ header > div:first-child{
   color: #fff;
 }
 
-/* ================= HERO ================= */
+/* HERO */
 .hero {
   background: linear-gradient(100deg, #1b1b1b 40%, #2b1e45 100%);
 }
@@ -406,7 +406,7 @@ header > div:first-child{
   font-size: 18px;
 }
 
-/* ===== BANNER ===== */
+/* BANNER */
 .footer-banner {
   position: relative;
   height: 400px;
@@ -417,7 +417,6 @@ header > div:first-child{
   justify-content: center;
 }
 
-/* ảnh hai bên */
 .banner-images img {
   position: absolute;
   max-height: 220px;
@@ -446,7 +445,6 @@ header > div:first-child{
   right: 0px;
 }
 
-/* nội dung center */
 .banner-content {
   text-align: center;
   z-index: 2;
@@ -479,7 +477,7 @@ header > div:first-child{
   color: #000;
 }
 
-/* ===== FOOTER MAIN ===== */
+/* FOOTER MAIN  */
 .footer-main {
   background: #000;
   padding: 60px 80px;
@@ -543,4 +541,32 @@ header > div:first-child{
 
 .footer-column li:hover {
   color: #fff;
+}
+
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-menu {
+    display: none;
+  }
+
+  .hero-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-img img {
+    width: 100%;
+  }
+
+  .category__list {
+    overflow-x: auto;
+  }
+
+  .product__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

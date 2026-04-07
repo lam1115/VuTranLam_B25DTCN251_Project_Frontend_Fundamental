@@ -15,7 +15,7 @@ body {
   background: #f5f6fa;
 }
 
-/* ===== Sidebar giống web 1 ===== */
+/* Sidebar */
 .sidebar {
   width: 240px;
   background: #f0f2f5;
@@ -47,14 +47,14 @@ body {
   color: inherit;
 }
 
-/* ===== Main ===== */
+/* Main */
 .main {
   flex: 1;
   background: #fff;
   padding: 20px;
 }
 
-/* ===== Topbar giống web 1 ===== */
+/* Topbar */
 .topbar {
   display: flex;
   justify-content: flex-end;
@@ -83,14 +83,14 @@ body {
   object-fit: cover;
 }
 
-/* ===== Header ===== */
+/* Header */
 .header {
   display: flex;
   justify-content: space-between;
   margin: 20px 0;
 }
 
-/* Button giống web 1 */
+/* Button */
 .btn {
   background: #2f54eb;
   color: #fff;
@@ -108,7 +108,7 @@ body {
   background: #4096ff;
 }
 
-/* ===== Filters giống web 1 ===== */
+/* Filter */
 .filters {
   display: flex;
   justify-content: flex-end;
@@ -128,7 +128,6 @@ body {
   background: #fff;
 }
 
-/* width giống web 1 */
 .filters select {
   width: 200px;
 }
@@ -153,7 +152,7 @@ body {
   font-size: 14px;
 }
 
-/* ===== Table ===== */
+/* Table */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -170,7 +169,7 @@ td {
   border-bottom: 1px solid #eee;
 }
 
-/* ===== Status giống web 1 ===== */
+/* Status */
 .status {
   display: inline-flex;
   align-items: center;
@@ -208,7 +207,7 @@ td {
   background: #d93025;
 }
 
-/* ===== Actions ===== */
+/* Actions */
 .icon {
   border: none;
   background: none;
@@ -224,18 +223,18 @@ td {
   width: 16px;
 }
 
-/* ===== Overlay (nền mờ) ===== */
+/* Overlay */
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45); /* mờ đậm hơn */
+  background: rgba(0, 0, 0, 0.45);
   display: none;
   justify-content: center;
   align-items: center;
   z-index: 999;
 }
 
-/* ===== Modal ===== */
+/* Modal */
 .modal {
   width: 520px;
   background: #fff;
@@ -247,7 +246,7 @@ td {
 }
 
 
-/* ===== Nút đóng ===== */
+/* Nút đóng */
 .modal .close {
   position: absolute;
   right: 16px;
@@ -261,14 +260,14 @@ td {
   color: #000;
 }
 
-/* ===== Title ===== */
+/* Title */
 .modal-title {
   font-size: 18px;
   font-weight: 600;
   margin-bottom: 20px;
 }
 
-/* ===== Form ===== */
+/* Form */
 .form-group {
   margin-bottom: 18px;
 }
@@ -299,7 +298,7 @@ input:focus {
   outline: none;
 }
 
-/* ===== Radio ===== */
+/* Radio */
 .radio-group {
   display: flex;
   gap: 20px;
@@ -315,11 +314,11 @@ input:focus {
 }
 
 .radio-group input {
-  accent-color: #1677ff; /* màu xanh giống ảnh */
+  accent-color: #1677ff;
   cursor: pointer;
 }
 
-/* ===== Footer ===== */
+/* Footer */
 .modal-footer {
   display: flex;
   justify-content: flex-end;
@@ -350,20 +349,39 @@ input:focus {
   margin-top: 4px;
 }
 
-#pagination button {
-  margin: 0 4px;
-  padding: 6px 10px;
+.pagination {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pagination button {
+  padding: 6px 12px;
   border: 1px solid #ddd;
-  background: white;
+  background: #fff;
   cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s ease;
 }
 
-#pagination .active-page {
-  background: #1677ff;
+.pagination button:hover {
+  background: #f0f0f0;
+}
+
+.pagination button.active-page {
+  background: #007bff;
   color: white;
+  border-color: #007bff;
+  font-weight: bold;
 }
 
-/* ===== Confirm Modal ===== */
+.dots {
+  padding: 6px 10px;
+  color: #999;
+}
+
+/* Confirm Modal */
 .confirm-modal {
   width: 400px;
   text-align: left;
@@ -391,7 +409,7 @@ input:focus {
   background: #b71c1c;
 }
 
-/* ===== Toast ===== */
+/* Toast */
 #toast {
   position: fixed;
   top: 20px;
@@ -431,3 +449,4 @@ input:focus {
     opacity: 1;
   }
 }
+

@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Producs manager</title>
+    <link rel="stylesheet" href="../css/main.css" />
     <link rel="stylesheet" href="../css/product-manager.css" />
     <script
       src="https://kit.fontawesome.com/67d91b7066.js"
@@ -85,13 +86,14 @@
 
           <tbody></tbody>
         </table>
+        <div id="pagination" class="pagination"></div>
       </main>
     </div>
 
     <!-- ===== Modal Thêm sản phẩm ===== -->
     <div class="overlay">
       <div class="modal" id="productModal">
-        <span class="close">×</span>
+        <span class="close">x</span>
 
         <div class="modal-title" id="modal-title">Thêm mới sản phẩm</div>
 
@@ -99,22 +101,22 @@
           <!-- ROW 1 -->
           <div class="row">
             <div class="col form-group">
-              <label><b>Mã sản phẩm *</b></label>
+              <label class="required"><b>Mã sản phẩm</b></label>
               <input type="text" id="maSP" placeholder="VD: SP001" />
-              <small class="error"></small>
+              <small class="error-text"></small>
             </div>
 
             <div class="col form-group">
-              <label><b>Tên sản phẩm *</b></label>
+              <label class="required"><b>Tên sản phẩm</b></label>
               <input type="text" id="tenSP" placeholder="Nhập tên sản phẩm" />
-              <small class="error"></small>
+              <small class="error-text"></small>
             </div>
           </div>
 
           <!-- ROW 2 -->
           <div class="row">
             <div class="col form-group">
-              <label><b>Danh mục *</b></label>
+              <label class="required"><b>Danh mục</b></label>
               <select id="danhMuc">
                 <option value="">-- Chọn danh mục --</option>
                 <option value="dien-thoai">Điện thoại</option>
@@ -124,7 +126,7 @@
                 <option value="may-tinh">Máy tính</option>
                 <option value="gaming">Gaming</option>
               </select>
-              <small class="error"></small>
+              <small class="error-text"></small>
             </div>
 
             <div class="col form-group">
@@ -150,9 +152,9 @@
             </div>
 
             <div class="col form-group">
-              <label><b>Giá *</b></label>
+              <label class="required"><b>Giá</b></label>
               <input type="number" id="gia" placeholder="100000" />
-              <small class="error"></small>
+              <small class="error-text"></small>
             </div>
 
             <div class="col form-group">

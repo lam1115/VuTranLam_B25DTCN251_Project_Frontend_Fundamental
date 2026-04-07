@@ -91,7 +91,7 @@ body {
 /* Filters */
 .filters {
   display: flex;
-  justify-content: flex-end; /* đẩy sang phải */
+  justify-content: flex-end;
   align-items: center;
   gap: 12px;
   margin-bottom: 20px;
@@ -188,6 +188,16 @@ td {
 .actions i {
   margin-right: 10px;
   cursor: pointer;
+  border: 0;
+}
+
+.icon {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  transition: 0.2s;
 }
 
 .delete {
@@ -196,6 +206,33 @@ td {
 
 .edit {
   color: orange;
+}
+
+.pagination {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pagination button {
+  padding: 6px 12px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.pagination button:hover {
+  background: #f0f0f0;
+}
+
+.pagination button.active-page {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+  font-weight: bold;
 }
 
 /* Overlay */
@@ -302,7 +339,7 @@ textarea {
 /* label chứa radio */
 .radio-group label {
   display: flex;
-  align-items: center;   /* căn giữa chuẩn */
+  align-items: center;
   gap: 8px;
   font-size: 14px;
   cursor: pointer;
@@ -310,7 +347,7 @@ textarea {
 
 /* radio */
 .radio-group input[type="radio"] {
-  margin: 0;             /* QUAN TRỌNG: bỏ lệch */
+  margin: 0;
   width: 16px;
   height: 16px;
   cursor: pointer;
@@ -326,6 +363,17 @@ textarea {
     border-top: 1px solid #eee;
     padding-top: 16px;
 }
+
+.error-text {
+  color: red;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.input-error {
+  border-color: red !important;
+}
+
 /* Buttons */
 .btn {
     padding: 8px 16px;

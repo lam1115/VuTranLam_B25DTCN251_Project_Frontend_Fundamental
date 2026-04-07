@@ -4,7 +4,6 @@
 const form = document.querySelector("form");
 const inputs = form.querySelectorAll("input");
 
-// ===== auto redirect nếu đã login (Remember me) =====
 const isLogin = localStorage.getItem("isLogin");
 if (isLogin === "true") {
   const currentUser = JSON.parse(localStorage.getItem("currentUser"));
@@ -22,7 +21,7 @@ form.addEventListener("submit", (e) => {
 
   const email = inputs[0];
   const password = inputs[1];
-  const remember = inputs[2]; // checkbox "remember me"
+  const remember = inputs[2];
 
   // ===== validate email =====
   if (!validateEmail(email.value.trim())) {

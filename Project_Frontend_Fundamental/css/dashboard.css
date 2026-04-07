@@ -15,7 +15,7 @@ body {
   background: #f5f6fa;
 }
 
-/* ===== Sidebar giống web 1 ===== */
+/* Sidebar giống web 1 */
 .sidebar {
   width: 240px;
   background: #f0f2f5;
@@ -47,7 +47,7 @@ body {
   color: inherit;
 }
 
-/* ===== Main ===== */
+/* Main */
 .main {
   flex: 1;
   background: #fff;

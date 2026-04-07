@@ -61,7 +61,6 @@ form.addEventListener("submit", (e) => {
   }
 
   if (!checkbox.checked) {
-    alert("Bạn cần đồng ý điều khoản"); // hiển thị lỗi cho checkbox
     isValid = false;
   }
 
@@ -86,13 +85,10 @@ form.addEventListener("submit", (e) => {
   users.push(newUser);
   localStorage.setItem("users", JSON.stringify(users));
 
-  // hiển thị overlay thay vì alert
   overlay.style.display = "flex";
 
-  // khi bấm "Đồng ý", tắt overlay và chuyển sang login
   okBtn.onclick = closeOverLay;
 
-  // bấm Enter cũng đóng overlay
   document.addEventListener("keydown", (e) => {
     if (overlay.style.display === "flex" && e.key === "Enter") {
       closeOverLay();
@@ -102,7 +98,7 @@ form.addEventListener("submit", (e) => {
 
 let closeOverLay = () => {
   overlay.style.display = "none";
-  window.location.href = "./login.html"; // chuyển về login
+  window.location.href = "./login.html";
 };
 
 // ===== hiển thị lỗi =====
@@ -119,7 +115,7 @@ let showError = (input, message) => {
   input.classList.add("error-input");
 };
 
-// ===== xoá lỗi =====
+// ===== xoá lỗi ===== //`
 let clearError = () => {
   document.querySelectorAll(".error").forEach(e => e.remove());
   document.querySelectorAll("input").forEach(i =>
@@ -127,12 +123,12 @@ let clearError = () => {
   );
 };
 
-// ===== validate email =====
+// ===== validate email ===== //
 let validateEmail = (email) => {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 };
 
-// ===== validate name =====
+// ===== validate name ===== //
 let validateName = (name) => {
   return /^[a-zA-ZÀ-ỹ\s]+$/.test(name);
 };
